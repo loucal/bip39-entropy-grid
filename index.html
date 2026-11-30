@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BIP39 Grid Viewer</title>
+  <style>
+    body { font-family: sans-serif; background: #111; color: #eee; }
+    #seedInput { width: 700px; padding: 8px; border-radius: 6px; border: none; font-size: 14px; }
+    input[type="text"]:focus, select:focus { outline: 2px solid #3b82f6; }
+    #controls { text-align: center; margin: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    button { margin: 0 5px; padding: 8px 14px; font-size: 13px; border-radius: 6px; border: none; cursor: pointer; background: #333; color: #eee; transition: background 0.2s; }
+    button.active { background: #3b82f6; color: #fff; }
+    input, select { padding: 8px 12px; border-radius: 6px; border: none; background: #222; color: #eee; font-size: 14px; }
+    button:hover { background: #444; }
+    #grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; max-width: 960px; margin: 20px auto; }
+    .cell { padding: 6px; font-size: 12px; text-align: center; border-radius: 3px; background: #222; cursor: pointer; user-select: none; transition: background 0.2s; }
+    .cell:hover { background: #333; }
+    .cell.selected { background: #3b82f6; color: #fff; font-weight: bold; }
+    #selected { max-width: 960px; margin: 20px auto; background: #1a1a1a; padding: 12px; border-radius: 6px; font-size: 13px; white-space: pre-wrap; min-height: 80px; }
+    .candidate-final { background-color: #FFEB3B !important; color: black; }
+    .valid-final, .selected { background-color: #4CAF50; color: white; }
+    .loading { color: #aaa; font-style: italic; padding: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">BIP39 Grid Viewer</h2>
+
+  <div id="seedControls" style="text-align:center; margin:20px;">
+    <input id="seedInput" type="text" placeholder="Paste seed here...">
+    <button id="loadSeedBtn">Load Seed</button>
+  </div>
+
+  <div id="controls">
+    <button id="frontBtn" onclick="switchMode('front')">Left</button>
+    <button id="backBtn" onclick="switchMode('back')">Right</button>
+    <button id="mixBtn" onclick="switchMode('mix')">Middle</button>
+  </div>
+
+<div id="langControls" style="text-align:center; margin:20px;">
+  <label for="langSelect">Language:</label>
+  <select id="langSelect">
+    <!-- options will be added by JS -->
+  </select>
+  <label style="margin-left:20px;">
+    <input type="checkbox" id="indexOnlyChk">
+    Show indices instead of words
+  </label>
+</div>
+
+  <div id="grid" aria-live="polite"></div>
+  <div id="selected"><span class="loading">Loading default grid...</span></div>
+
+  <div id="bottomControls" style="text-align:center; margin:20px;">
+    <button id="clearBtn">Deselect All</button>
+  </div>
+
+  <script src="grid.js"></script>
+  <script src="lang.js"></script>
+</body>
+</html>
